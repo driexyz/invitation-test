@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Yoga & Umi</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Montserrat', sans-serif; background-color: #f4f7f9; scroll-behavior: smooth; }
+        h1, h2, h3 { font-family: 'Cinzel', serif; }
+        
+        .bg-navy { background-color: #1a3a5f; }
+        .text-navy { color: #1a3a5f; }
+        .text-gold { color: #c5a059; }
+        .border-gold { border-color: #c5a059; }
+
+        /* Fix for Mobile Centering & Viewport */
+        #invitation-cover {
+            background: linear-gradient(rgba(26, 58, 95, 0.7), rgba(26, 58, 95, 0.7)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+            z-index: 9999;
+            height: 100dvh; /* Dynamic Viewport Height for mobile browsers */
+            width: 100%;
+        }
+
+        .cover-opened { transform: translateY(-100%); }
+        body.locked { overflow: hidden; height: 100dvh; }
+
+        /* Smooth Hero Height */
+        .hero-section { height: 100dvh; }
+
+        /* Countdown Item Responsive Width */
+        .countdown-item {
+            background: white;
+            border: 1px solid #c5a059;
+            flex: 1;
+            min-width: 65px;
+            max-width: 90px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .map-container {
+            overflow: hidden;
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            border-radius: 0.75rem;
+        }
+        .map-container iframe {
+            left: 0; top: 0; height: 100%; width: 100%; position: absolute;
+        }
+    </style>
+</head>
+<body class="locked">
+
+    <div id="invitation-cover" class="fixed inset-0 flex flex-col items-center justify-center text-white p-6 text-center">
+        <div data-aos="fade-up" class="w-full max-w-md">
+            <p class="uppercase tracking-[0.3em] text-[10px] md:text-xs mb-4">The Wedding of</p>
+            <h1 class="text-4xl md:text-7xl mb-6 leading-tight">Yoga & Umi</h1>
+            <p class="italic text-gold mb-10 tracking-wide text-base md:text-lg">Kepada Bapak/Ibu/Saudara/i</p>
+            
+            <button onclick="openInvitation()" class="bg-transparent border-2 border-gold text-gold px-10 py-3 rounded-full hover:bg-gold hover:text-white transition-all duration-500 font-bold tracking-widest text-xs">
+                BUKA UNDANGAN
+            </button>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero-section bg-cover bg-center flex items-center justify-center relative" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80');">
+            <div class="absolute inset-0 bg-black opacity-30"></div>
+            <div class="relative text-center text-white p-6" data-aos="zoom-in">
+                <h2 class="text-4xl md:text-8xl leading-tight">Yoga & Umi</h2>
+                <div class="w-16 md:w-24 h-1 bg-gold mx-auto my-4 md:my-6"></div>
+                <p class="text-xl md:text-2xl tracking-widest font-light">26 . 04 . 2026</p>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 px-6 text-center bg-white">
+            <div class="max-w-2xl mx-auto" data-aos="fade-up">
+                <p class="italic text-gray-600 text-sm md:text-base leading-relaxed">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+                </p>
+                <p class="mt-4 font-bold text-navy text-sm md:text-base">(Ar-Rum: 21)</p>
+            </div>
+        </section>
+
+        <section class="py-20 md:py-24 bg-navy text-white text-center">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="text-2xl md:text-3xl text-gold mb-12 md:mb-20 tracking-widest" data-aos="fade-down">MEMPELAI</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+                    <div data-aos="fade-up">
+                        <img src="img/groom.png" alt="Groom" class="w-40 h-40 md:w-56 md:h-56 rounded-full mx-auto border-4 border-gold p-1 mb-6 md:mb-8">
+                        <h3 class="text-2xl md:text-3xl text-gold">Yoga Setyawan</h3>
+                        <p class="mt-4 text-xs md:text-sm font-light px-4">Putra dari Bpk. Bambang Setyahadi <br class="hidden md:block"> & Ibu Agus Banjarwiningsih</p>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <img src="img/bride.png" alt="Bride" class="w-40 h-40 md:w-56 md:h-56 rounded-full mx-auto border-4 border-gold p-1 mb-6 md:mb-8">
+                        <h3 class="text-2xl md:text-3xl text-gold">Umi Rosmawati</h3>
+                        <p class="mt-4 text-xs md:text-sm font-light px-4">Putri dari Bpk. Rasmadi <br class="hidden md:block"> & Ibu Sumarwati</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-24 px-4 md:px-6 text-center">
+            <div class="max-w-3xl mx-auto border border-gold p-8 md:p-12 bg-white shadow-sm" data-aos="zoom-in">
+                <h2 class="text-2xl md:text-3xl text-navy mb-8 md:mb-12 uppercase tracking-widest">Waktu & Tempat</h2>
+                <div class="space-y-6 md:space-y-8 mb-10 md:mb-12">
+                    <div>
+                        <h3 class="font-bold text-gold text-lg md:text-xl tracking-widest uppercase">Akad Nikah</h3>
+                        <p class="mt-2 text-gray-600 text-sm md:text-base">Pukul 09.00 - 10.00 WIB</p>
+                    </div>
+                    <div class="w-12 h-[1px] bg-gold mx-auto"></div>
+                    <div>
+                        <h3 class="font-bold text-gold text-lg md:text-xl tracking-widest uppercase">Resepsi</h3>
+                        <p class="mt-2 text-gray-600 text-sm md:text-base">Pukul 10.00 - Selesai</p>
+                    </div>
+                </div>
+                <div class="pt-8 border-t border-gray-100">
+                    <p class="font-bold text-navy text-base md:text-lg">Gubuk Makan Iwak Kalen</p>
+                    <p class="text-gray-500 text-xs md:text-sm mt-1">Jl. Desa Mandungan No.9, Area Sawah, Sidoagung, Kec. Godean, Kabupaten Sleman, Daerah Istimewa Yogyakarta 55264</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pb-20 px-4 md:px-6" data-aos="fade-up">
+            <div class="max-w-4xl mx-auto">
+                <div class="map-container shadow-lg border-4 border-white">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126522.85315776759!2d110.18382516675163!3d-7.700403431878495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7af7b05521c8a9%3A0xa92e5f13b25c57ac!2sGubuk%20Makan%20Iwak%20Kalen!5e0!3m2!1sen!2sid!4v1771125748960!5m2!1sen!2sid" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-16 md:py-20 bg-navy text-center">
+            <div class="max-w-4xl mx-auto px-6" data-aos="fade-up">
+                <h2 class="text-lg md:text-xl text-gold mb-8 md:mb-10 tracking-[0.3em] uppercase font-bold">Menuju Hari Bahagia</h2>
+                <div id="countdown" class="flex justify-center gap-2 md:gap-4 text-navy">
+                    <div class="countdown-item p-3 md:p-4 rounded-lg">
+                        <span id="days" class="block text-2xl md:text-3xl font-bold">00</span>
+                        <span class="text-[9px] md:text-[10px] uppercase tracking-widest">Hari</span>
+                    </div>
+                    <div class="countdown-item p-3 md:p-4 rounded-lg">
+                        <span id="hours" class="block text-2xl md:text-3xl font-bold">00</span>
+                        <span class="text-[9px] md:text-[10px] uppercase tracking-widest">Jam</span>
+                    </div>
+                    <div class="countdown-item p-3 md:p-4 rounded-lg">
+                        <span id="minutes" class="block text-2xl md:text-3xl font-bold">00</span>
+                        <span class="text-[9px] md:text-[10px] uppercase tracking-widest">Menit</span>
+                    </div>
+                    <div class="countdown-item p-3 md:p-4 rounded-lg">
+                        <span id="seconds" class="block text-2xl md:text-3xl font-bold">00</span>
+                        <span class="text-[9px] md:text-[10px] uppercase tracking-widest">Detik</span>
+                    </div>
+                </div>
+                <p class="mt-10 md:mt-12 text-white/60 text-[10px] md:text-sm tracking-widest uppercase">Terima kasih atas doa & restu Anda</p>
+            </div>
+        </section>
+    </main>
+
+    <audio id="myAudio" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        function openInvitation() {
+            document.getElementById('invitation-cover').classList.add('cover-opened');
+            document.body.classList.remove('locked');
+            document.getElementById('myAudio').play().catch(e => console.log("Audio play failed"));
+            
+            setTimeout(() => {
+                document.getElementById('invitation-cover').style.display = 'none';
+            }, 1200);
+        }
+
+        // Countdown Logic for April 26, 2026
+        const targetDate = new Date("Apr 26, 2026 09:00:00").getTime();
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("days").innerHTML = d;
+            document.getElementById("hours").innerHTML = h;
+            document.getElementById("minutes").innerHTML = m;
+            document.getElementById("seconds").innerHTML = s;
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown").innerHTML = "<p class='text-white'>HARI BAHAGIA TELAH TIBA!</p>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
